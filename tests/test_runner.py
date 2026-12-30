@@ -6,15 +6,11 @@ from evals.runner import run_dataset
 def test_run_dataset_builds_summary(tmp_path: Path) -> None:
     dataset_path = tmp_path / "cases.jsonl"
     dataset_path.write_text(
-        "\n".join(
-            [
-                '{"id":"case-001","question":"What changed?",'
-                '"expected_facts":["risk improved"],"required_citations":["doc-1"],'
-                '"candidate_answer":"Risk improved in Q2.","candidate_citations":["doc-1"]}',
-                '{"id":"case-002","question":"Return JSON","expected_facts":["risk"],'
-                '"candidate_answer":"{\\"risk\\":\\"stable\\"}","expect_json":true}',
-            ]
-        ),
+        '{"id":"case-001","question":"What changed?",'
+        '"expected_facts":["risk improved"],"required_citations":["doc-1"],'
+        '"candidate_answer":"Risk improved in Q2.","candidate_citations":["doc-1"]}\n'
+        '{"id":"case-002","question":"Return JSON","expected_facts":["risk"],'
+        '"candidate_answer":"{\\"risk\\":\\"stable\\"}","expect_json":true}',
         encoding="utf-8",
     )
 

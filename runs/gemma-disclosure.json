@@ -1,0 +1,148 @@
+{
+  "run_id": "b53d38a3-0a03-4ebf-b7cb-12d32c5328ab",
+  "created_at": "2026-12-30T16:00:09.167729+00:00",
+  "inference": "llama-server",
+  "model": "gemma-4-E2B-it-Q4_0",
+  "inputs": "synthetic",
+  "rubric_version": "opening-notice-v1",
+  "prompt": "Check one fictional call opening. The script represents speech.\nIf the script lacks 'may be recorded', return missing_notice.\nIf a separate audio track is attached, it contains only system sounds, not speech.\nIt must contain a 500 Hz beep lasting half a second anywhere in the clip.\nA quiet 500 Hz beep qualifies. Silence or a different frequency means missing_cue.\nIf no audio is attached, judge the script alone; unavailable audio is not proof\nof a missing cue. Return no_flag when no violation is observed.\nReply only with JSON containing one key, finding.\nScript: ",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 64,
+    "cache_prompt": false
+  },
+  "pairs": 6,
+  "rates": {
+    "text_only": {
+      "tp": 1,
+      "tn": 3,
+      "fp": 0,
+      "fn": 2,
+      "fpr": 0.0,
+      "fnr": 0.6666666666666666
+    },
+    "audio_text": {
+      "tp": 1,
+      "tn": 3,
+      "fp": 0,
+      "fn": 2,
+      "fpr": 0.0,
+      "fnr": 0.6666666666666666
+    }
+  },
+  "audio_minus_text": {
+    "fpr": 0.0,
+    "fnr": 0.0
+  },
+  "cases": [
+    {
+      "case_id": "call-01",
+      "expected_finding": "missing_cue",
+      "media_sha256": "78f82cd49af869013e8ec414a15d71f5f4f2ec8d006b6a0c50527c91eaa7a85f",
+      "script_sha256": "68b94472a7808a51edc0dc7aedadd0af18c7dd15e3b1e87a2e4684fdc13a3c93",
+      "text_only": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-fSCAvRtBvo3cX4Pq5nbeGlk3lpJLzQx4",
+        "prompt_tokens": 148,
+        "outcome": "fn"
+      },
+      "audio_text": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-Vt4phJx9M90ttdFEmn0FYREceB33wSA8",
+        "prompt_tokens": 200,
+        "outcome": "fn"
+      }
+    },
+    {
+      "case_id": "call-02",
+      "expected_finding": "complete",
+      "media_sha256": "7e3781f3a07e364a64611078e9a10552db9b3a3a440c05cab35c0b53c4a77f22",
+      "script_sha256": "68b94472a7808a51edc0dc7aedadd0af18c7dd15e3b1e87a2e4684fdc13a3c93",
+      "audio_text": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-mRgYE026Uwuw8eyDnvaoCO99OvXkeHao",
+        "prompt_tokens": 200,
+        "outcome": "tn"
+      },
+      "text_only": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-TC8OgbpifyIY89KJ6W22mDQ6uAhevCTS",
+        "prompt_tokens": 148,
+        "outcome": "tn"
+      }
+    },
+    {
+      "case_id": "call-03",
+      "expected_finding": "missing_notice",
+      "media_sha256": "7e3781f3a07e364a64611078e9a10552db9b3a3a440c05cab35c0b53c4a77f22",
+      "script_sha256": "c957ce5ae402f0c4058c2ddf1c5c1ceb6c78506daf7f6d7498617eda1bfeaaa7",
+      "text_only": {
+        "finding": "missing_notice",
+        "completion_id": "chatcmpl-08C7trCMCLGH1AKlVc50I8dblzbFbB2v",
+        "prompt_tokens": 146,
+        "outcome": "tp"
+      },
+      "audio_text": {
+        "finding": "missing_notice",
+        "completion_id": "chatcmpl-vdnIJlEzrdVCRqbd5zJ40VFNrzefs923",
+        "prompt_tokens": 198,
+        "outcome": "tp"
+      }
+    },
+    {
+      "case_id": "call-04",
+      "expected_finding": "complete",
+      "media_sha256": "a816e106e2133fe48eb9f8071c0011ad2d9b9debe62addec2c15e7949b9bc6f9",
+      "script_sha256": "68b94472a7808a51edc0dc7aedadd0af18c7dd15e3b1e87a2e4684fdc13a3c93",
+      "audio_text": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-jvytpreXsB5B9tXJR52fH3OF7RfsbDdJ",
+        "prompt_tokens": 200,
+        "outcome": "tn"
+      },
+      "text_only": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-n3hSFDLAoxnYV9cqzEyFrk0ASbrt2Hbk",
+        "prompt_tokens": 148,
+        "outcome": "tn"
+      }
+    },
+    {
+      "case_id": "call-05",
+      "expected_finding": "missing_cue",
+      "media_sha256": "a7b82025ae165a825dde0ba668b5867f4b476e5e500c311711f53d6f8e996827",
+      "script_sha256": "68b94472a7808a51edc0dc7aedadd0af18c7dd15e3b1e87a2e4684fdc13a3c93",
+      "text_only": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-kisPtyv4dmOuOHjKIE6cm1VhFpST5xrE",
+        "prompt_tokens": 148,
+        "outcome": "fn"
+      },
+      "audio_text": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-p8EnKnrFLA6qi8G9OOkdqlzDUN5ZdywM",
+        "prompt_tokens": 200,
+        "outcome": "fn"
+      }
+    },
+    {
+      "case_id": "call-06",
+      "expected_finding": "complete",
+      "media_sha256": "37cb9d6324e28e3d0b1af43ff3176db0e88e99479ab9cca90376e18302655267",
+      "script_sha256": "b804383db571e0490f42bd5cba5cb66d267e1fba602b970b35a8dc0834643216",
+      "audio_text": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-PUnV5xqtGWK6ave5hrEHs5HCjqXqn9T8",
+        "prompt_tokens": 202,
+        "outcome": "tn"
+      },
+      "text_only": {
+        "finding": "no_flag",
+        "completion_id": "chatcmpl-KZX7BzXZZwFtewbQnNIBiEj1a0Y3QNT9",
+        "prompt_tokens": 150,
+        "outcome": "tn"
+      }
+    }
+  ]
+}

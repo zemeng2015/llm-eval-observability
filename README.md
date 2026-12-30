@@ -34,6 +34,20 @@ flowchart LR
 - SQLite run history for tracking pass rate and groundedness over time.
 - Unit tests for scorer behavior and runner summaries.
 
+## Multimodal evidence demo
+
+[Run a synthetic disclosure check](docs/disclosure.md) with six local WAVs and
+time-aligned scripts. The existing runner saves a versioned evidence manifest,
+scores timestamped claims, and gates on false alarms and misses. Reviewers can
+inspect or dispute a proposal in SQLite. No API key or model call is involved.
+
+[Compare text and audio with Gemma 4 E2B](docs/paired-inference.md) on the
+same six cases using a local llama.cpp server. This separate command performs
+real model inference and reports both confusion matrices and paired deltas.
+In the [recorded run](runs/gemma-disclosure.json), both arms had 0 false alarms
+out of 3 negatives and missed 2 of 3 positives. The original OpenAI adapter
+remains text-only.
+
 ## Local Development
 
 ```bash

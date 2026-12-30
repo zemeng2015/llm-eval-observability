@@ -1,7 +1,9 @@
-import time
 import re
+import time
+from pathlib import Path
 from typing import Protocol
 
+from evals.evidence import SyntheticCueProvider
 from evals.models import EvalCase, ModelResponse
 from evals.runner_utils import estimate_cost
 
@@ -101,7 +103,13 @@ def extract_inline_citations(answer: str) -> list[str]:
     return sorted(set(re.findall(r"\[([A-Za-z0-9_.:-]+)\]", answer)))
 
 
-def get_provider(name: str, model: str | None = None) -> EvalProvider:
+def get_provider(
+    name: str, model: str | None = None, *, dataset_dir: Path = Path(".")
+) -> EvalProvider:
+    if name == SyntheticCueProvider.name:
+        if model is not None:
+            raise ValueError("synthetic-cue does not call a model")
+        return SyntheticCueProvider(dataset_dir)
     providers: dict[str, EvalProvider] = {
         DatasetCandidateProvider.name: DatasetCandidateProvider(),
         EchoProvider.name: EchoProvider(),
@@ -110,5 +118,5 @@ def get_provider(name: str, model: str | None = None) -> EvalProvider:
     try:
         return providers[name]
     except KeyError as exc:
-        available = ", ".join(sorted(providers))
+        available = ", ".join(sorted([*providers, SyntheticCueProvider.name]))
         raise ValueError(f"Unknown provider '{name}'. Available providers: {available}") from exc

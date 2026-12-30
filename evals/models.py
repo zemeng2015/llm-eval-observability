@@ -1,11 +1,33 @@
 from datetime import UTC, datetime
+from typing import Literal, Self
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
+
+Finding = Literal["missing_notice", "missing_cue", "complete"]
+
+
+class DisclosureInput(BaseModel, extra="forbid", strict=True):
+    """One scripted transcript segment and the synchronized IVR effects track."""
+
+    media_id: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    duration_ms: int = Field(gt=0)
+    transcript_version: str = Field(min_length=1)
+    cue_start_ms: int = Field(ge=0)
+    cue_end_ms: int = Field(gt=0)
+    expected_finding: Finding
+
+    @model_validator(mode="after")
+    def check_window(self) -> Self:
+        if not self.cue_start_ms < self.cue_end_ms <= self.duration_ms:
+            raise ValueError("Invalid cue window")
+        return self
 
 
 class EvalCase(BaseModel):
     id: str
     question: str
+    evidence: DisclosureInput | None = None
     context: list["ContextDocument"] = Field(default_factory=list)
     expected_facts: list[str] = Field(default_factory=list)
     required_citations: list[str] = Field(default_factory=list)
